@@ -1,0 +1,222 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\CommunityService;
+use Illuminate\Database\Seeder;
+
+class CommunityServiceSeeder extends Seeder
+{
+    /**
+     * Data contoh kegiatan pengabdian masyarakat bertema kebidanan.
+     * Delapan kegiatan berstatus published dan satu kegiatan berstatus draft.
+     */
+    public function run(): void
+    {
+        $kegiatan = [
+            [
+                'slug' => 'kelas-ibu-hamil-deteksi-dini-preeklamsia',
+                'judul' => 'Kelas Ibu Hamil & Deteksi Dini Preeklamsia',
+                'kategori' => 'Kesehatan Ibu',
+                'ringkasan' => 'Pemeriksaan tekanan darah, protein urin, dan senam hamil bagi 45 ibu hamil trimester II–III.',
+                'deskripsi' => implode("\n\n", [
+                    'Preeklamsia masih menjadi salah satu penyebab utama kematian ibu. Melalui kelas ibu hamil ini, Akademi Kebidanan Cendekia Medika bersama Puskesmas Melati meningkatkan kesadaran ibu hamil terhadap tanda bahaya kehamilan dan pentingnya pemeriksaan kehamilan rutin.',
+                    'Kegiatan diawali dengan pemeriksaan tekanan darah, protein urin, dan penimbangan berat badan, dilanjutkan senam hamil bersama instruktur. Mahasiswi semester IV mendampingi peserta dalam diskusi kelompok mengenai gizi rendah garam dan pemantauan gerakan janin.',
+                    'Ibu hamil dengan hasil pemeriksaan berisiko dirujuk ke Puskesmas Melati untuk tindak lanjut oleh bidan dan dokter.',
+                ]),
+                'lokasi' => 'Puskesmas Melati, Ngemplak',
+                'tanggal_mulai' => '2026-12-09',
+                'tanggal_selesai' => '2026-12-09',
+                'penanggung_jawab' => 'Bdn. Sri Lestari, S.Si.T., M.Keb.',
+                'mitra' => 'Puskesmas Melati',
+                'jumlah_peserta' => 45,
+                'peserta_rincian' => '45 ibu hamil trimester II–III',
+                'gambar' => 'hero_community_service.jpg',
+                'gambar_alt' => 'Pemeriksaan tekanan darah ibu hamil dalam kelas ibu hamil',
+                'gambar_keterangan' => 'Pemeriksaan kehamilan dan senam hamil terpadu bersama Puskesmas Melati.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'posyandu-mawar-merah-pemantauan-tumbuh-kembang-balita',
+                'judul' => 'Posyandu Mawar Merah: Penimbangan & Pemantauan Tumbuh Kembang Balita',
+                'kategori' => 'Posyandu',
+                'ringkasan' => 'Pendampingan kader posyandu dalam penimbangan balita, pencatatan buku KIA, dan konseling gizi keluarga.',
+                'deskripsi' => implode("\n\n", [
+                    'Mahasiswi dan dosen Akademi Kebidanan Cendekia Medika mendampingi kader Posyandu Mawar Merah dalam kegiatan bulanan penimbangan balita dan pemantauan tumbuh kembang.',
+                    'Kegiatan meliputi penimbangan berat badan, pengukuran panjang badan dan lingkar kepala, pencatatan pada grafik pertumbuhan buku KIA, serta konseling gizi bagi orang tua balita.',
+                    'Balita dengan hasil pengukuran yang perlu perhatian khusus dirujuk ke puskesmas setempat untuk pemeriksaan lanjutan oleh tenaga kesehatan.',
+                ]),
+                'lokasi' => 'Posyandu Mawar Merah, Ngemplak',
+                'tanggal_mulai' => '2026-12-05',
+                'tanggal_selesai' => '2026-12-05',
+                'penanggung_jawab' => 'Bdn. Rina Kusumawati, M.Keb.',
+                'mitra' => 'Posyandu Mawar Merah & Puskesmas Ngemplak',
+                'jumlah_peserta' => 68,
+                'peserta_rincian' => '52 balita dan 16 orang tua/kader',
+                'gambar' => 'pengabdian_posyandu.jpg',
+                'gambar_alt' => 'Kader posyandu menimbang balita bersama mahasiswi kebidanan',
+                'gambar_keterangan' => 'Penimbangan balita dan pencatatan tumbuh kembang di Posyandu Mawar Merah.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'penyuluhan-gizi-ibu-hamil-cegah-anemia',
+                'judul' => 'Penyuluhan Gizi Ibu Hamil untuk Mencegah Anemia',
+                'kategori' => 'Gizi Ibu Hamil',
+                'ringkasan' => 'Edukasi menu tinggi zat besi, demonstrasi makanan lokal bergizi, dan pengingat konsumsi tablet tambah darah.',
+                'deskripsi' => implode("\n\n", [
+                    'Anemia pada ibu hamil dapat meningkatkan risiko komplikasi kehamilan dan persalinan. Penyuluhan ini menyasar ibu hamil di wilayah kerja Puskesmas Melati untuk meningkatkan pemahaman tentang kebutuhan gizi selama kehamilan.',
+                    'Mahasiswi kebidanan mendemonstrasikan pengolahan bahan pangan lokal menjadi menu tinggi protein dan zat besi, serta mengajak peserta menyusun jadwal konsumsi tablet tambah darah.',
+                    'Peserta juga memperoleh leaflet gizi ibu hamil dan kesempatan berkonsultasi mengenai keluhan makan selama kehamilan.',
+                ]),
+                'lokasi' => 'Posyandu Melati, Ngemplak',
+                'tanggal_mulai' => '2026-11-28',
+                'tanggal_selesai' => '2026-11-28',
+                'penanggung_jawab' => 'Ns. Ratna Dewi, S.Kep., M.Keb.',
+                'mitra' => 'Puskesmas Melati',
+                'jumlah_peserta' => 40,
+                'peserta_rincian' => '40 ibu hamil',
+                'gambar' => 'hero_community_service.jpg',
+                'gambar_alt' => 'Penyuluhan gizi ibu hamil di posyandu',
+                'gambar_keterangan' => 'Edukasi gizi seimbang dan demonstrasi menu lokal untuk ibu hamil.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'edukasi-asi-eksklusif-konseling-menyusui',
+                'judul' => 'Edukasi ASI Eksklusif & Konseling Menyusui',
+                'kategori' => 'Kesehatan Ibu',
+                'ringkasan' => 'Pendampingan teknik menyusui, pelekatan bayi, dan kelas edukasi ASI eksklusif bagi ibu menyusui.',
+                'deskripsi' => implode("\n\n", [
+                    'Pemberian ASI eksklusif selama enam bulan mendukung tumbuh kembang bayi dan mempererat ikatan ibu dan bayi. Kegiatan ini bertujuan meningkatkan pengetahuan serta keterampilan ibu menyusui dalam memberikan ASI secara optimal.',
+                    'Kegiatan mencakup edukasi manfaat ASI eksklusif, praktik posisi dan pelekatan menyusui menggunakan media peraga, serta konseling mengatasi kendala umum seperti puting lecet dan ASI terasa kurang.',
+                    'Ibu menyusui yang membutuhkan pendampingan lanjutan diarahkan ke kader posyandu dan bidan desa untuk kunjungan rumah.',
+                ]),
+                'lokasi' => 'Posyandu Mawar Merah, Ngemplak',
+                'tanggal_mulai' => '2026-11-20',
+                'tanggal_selesai' => '2026-11-20',
+                'penanggung_jawab' => 'Bdn. Anisa Rahmawati, M.Keb.',
+                'mitra' => 'Posyandu Mawar Merah & Kader Desa',
+                'jumlah_peserta' => 35,
+                'peserta_rincian' => '35 ibu menyusui',
+                'gambar' => 'hero_community_service.jpg',
+                'gambar_alt' => 'Edukasi ASI eksklusif dan konseling menyusui',
+                'gambar_keterangan' => 'Konseling menyusui dan praktik pelekatan dengan media peraga.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'pendampingan-gizi-1000-hpk-desa-sukamaju',
+                'judul' => 'Pendampingan Gizi 1000 Hari Pertama Kehidupan di Desa Sukamaju',
+                'kategori' => 'Desa Binaan',
+                'ringkasan' => 'Konseling MP-ASI, penimbangan balita, dan edukasi pencegahan stunting bersama kader posyandu.',
+                'deskripsi' => implode("\n\n", [
+                    'Program Pendampingan Gizi 1000 Hari Pertama Kehidupan (HPK) merupakan agenda rutin Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) Akademi Kebidanan Cendekia Medika.',
+                    'Sebanyak 3 dosen pembimbing dan 24 mahasiswi semester V bekerja sama dengan kader Posyandu Mawar Merah melaksanakan pengukuran antropometri, pemeriksaan lingkar lengan atas ibu hamil, serta demonstrasi pengolahan pangan lokal tinggi protein hewani sebagai Makanan Pendamping ASI.',
+                    'Tim juga menyerahkan buku saku pemantauan gizi keluarga dan membentuk kelompok pendampingan daring agar kader desa dapat berkonsultasi secara berkala dengan dosen kebidanan.',
+                ]),
+                'lokasi' => 'Balai Desa Sukamaju, Sleman',
+                'tanggal_mulai' => '2026-12-18',
+                'tanggal_selesai' => '2026-12-20',
+                'penanggung_jawab' => 'Bdn. Rina Kusumawati, M.Keb.',
+                'mitra' => 'Puskesmas Ngemplak I & PKK Desa',
+                'jumlah_peserta' => 80,
+                'peserta_rincian' => '68 ibu & balita, 12 kader',
+                'gambar' => 'pengabdian_posyandu.jpg',
+                'gambar_alt' => 'Kegiatan pendampingan gizi ibu dan balita di Desa Sukamaju',
+                'gambar_keterangan' => 'Mahasiswi kebidanan memberikan penyuluhan menu MP-ASI bergizi seimbang.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'gerakan-cegah-anemia-remaja-putri-sman-2-cendekia',
+                'judul' => 'Gerakan Cegah Anemia Remaja Putri di SMAN 2 Cendekia',
+                'kategori' => 'Edukasi Remaja',
+                'ringkasan' => 'Skrining kadar Hb dan edukasi konsumsi tablet tambah darah bagi 180 siswi sekolah menengah.',
+                'deskripsi' => implode("\n\n", [
+                    'Anemia pada remaja putri berisiko terbawa hingga masa kehamilan dan memengaruhi kesehatan ibu serta bayi. Program ini menyasar siswi kelas X–XII SMAN 2 Cendekia untuk meningkatkan pengetahuan gizi dan kepatuhan mengonsumsi tablet tambah darah.',
+                    'Tim dosen dan mahasiswi melakukan skrining kadar hemoglobin, pengukuran tinggi dan berat badan, serta penyuluhan interaktif mengenai menu kaya zat besi. Siswi juga diajak menyusun jadwal minum tablet tambah darah bersama guru UKS.',
+                    'Hasil skrining diserahkan kepada pihak sekolah untuk ditindaklanjuti bersama puskesmas setempat.',
+                ]),
+                'lokasi' => 'SMAN 2 Cendekia, Yogyakarta',
+                'tanggal_mulai' => '2026-12-02',
+                'tanggal_selesai' => '2026-12-02',
+                'penanggung_jawab' => 'Ns. Ratna Dewi, S.Kep., M.Keb.',
+                'mitra' => 'SMAN 2 Cendekia & UKS',
+                'jumlah_peserta' => 180,
+                'peserta_rincian' => '180 siswi kelas X–XII',
+                'gambar' => 'hero_midwifery_students.jpg',
+                'gambar_alt' => 'Penyuluhan kesehatan reproduksi remaja putri',
+                'gambar_keterangan' => 'Sosialisasi pencegahan anemia dan edukasi gizi remaja putri.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'penyegaran-kader-posyandu-pencatatan-kia-digital',
+                'judul' => 'Penyegaran Kader Posyandu dalam Pencatatan KIA Digital',
+                'kategori' => 'Pelatihan Kader',
+                'ringkasan' => 'Pelatihan penggunaan buku KIA terbaru dan pencatatan digital bagi 30 kader desa binaan.',
+                'deskripsi' => implode("\n\n", [
+                    'Kader posyandu memiliki peran penting dalam pemantauan tumbuh kembang balita dan kesehatan ibu. Penyegaran ini bertujuan memperbarui keterampilan kader dalam menggunakan buku KIA terbaru serta aplikasi pencatatan digital.',
+                    'Sebanyak 30 kader dari empat posyandu mengikuti pelatihan di Balai Desa Harjobinangun. Materi meliputi pengisian grafik pertumbuhan, pencatatan imunisasi, dan pelaporan bulanan berbasis aplikasi.',
+                    'Peserta melakukan simulasi pencatatan kasus balita dan berdiskusi mengenai kendala di lapangan bersama dosen serta bidan puskesmas.',
+                ]),
+                'lokasi' => 'Balai Desa Harjobinangun, Pakem',
+                'tanggal_mulai' => '2026-11-24',
+                'tanggal_selesai' => '2026-11-24',
+                'penanggung_jawab' => 'Bdn. Rina Kusumawati, M.Keb.',
+                'mitra' => 'Puskesmas Pakem',
+                'jumlah_peserta' => 30,
+                'peserta_rincian' => '30 kader posyandu',
+                'gambar' => 'hero_lab_practice.jpg',
+                'gambar_alt' => 'Pelatihan kader posyandu di balai desa',
+                'gambar_keterangan' => 'Kader posyandu mengikuti simulasi pencatatan buku KIA digital.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'sosialisasi-perencanaan-keluarga-sehat-imunisasi-dasar',
+                'judul' => 'Sosialisasi Perencanaan Keluarga Sehat & Imunisasi Dasar',
+                'kategori' => 'Keluarga Sehat',
+                'ringkasan' => 'Diskusi interaktif bersama pasangan usia subur mengenai pentingnya imunisasi lengkap bayi.',
+                'deskripsi' => implode("\n\n", [
+                    'Cakupan imunisasi dasar yang belum merata menjadi tantangan di beberapa wilayah. Sosialisasi ini menghadirkan pasangan usia subur dan orang tua balita untuk berdiskusi mengenai perencanaan keluarga dan jadwal imunisasi dasar.',
+                    'Kegiatan berlangsung di Klinik Pratama Cendekia dengan metode diskusi kelompok dan pemutaran video edukasi. Peserta berbagi pengalaman mengenai kekhawatiran terhadap efek samping imunisasi dan mendapat penjelasan berbasis bukti dari dosen kebidanan.',
+                    'Tim juga membantu peserta memahami buku KIA dan jadwal imunisasi lanjutan.',
+                ]),
+                'lokasi' => 'Klinik Pratama Cendekia, Sleman',
+                'tanggal_mulai' => '2026-11-03',
+                'tanggal_selesai' => '2026-11-03',
+                'penanggung_jawab' => 'Bdn. Dewi Wahyuni, S.Tr.Keb.',
+                'mitra' => 'Klinik Pratama Cendekia',
+                'jumlah_peserta' => 60,
+                'peserta_rincian' => '60 pasangan usia subur & orang tua',
+                'gambar' => 'library_campus.jpg',
+                'gambar_alt' => 'Penyuluhan kesehatan keluarga',
+                'gambar_keterangan' => 'Diskusi interaktif perencanaan keluarga sehat dan imunisasi dasar.',
+                'status' => CommunityService::STATUS_PUBLISHED,
+            ],
+            [
+                'slug' => 'edukasi-pijat-bayi-perawatan-neonatal',
+                'judul' => 'Edukasi Pijat Bayi & Perawatan Neonatal',
+                'kategori' => 'Kesehatan Bayi',
+                'ringkasan' => 'Rencana edukasi pijat bayi dan perawatan bayi baru lahir bagi ibu nifas di posyandu desa binaan.',
+                'deskripsi' => implode("\n\n", [
+                    'Kegiatan ini masih berstatus draf dan belum dipublikasikan ke halaman publik. Rencana kegiatan mencakup demonstrasi pijat bayi, perawatan tali pusat, dan tanda bahaya pada bayi baru lahir.',
+                ]),
+                'lokasi' => 'Posyandu Mawar Merah, Ngemplak',
+                'tanggal_mulai' => '2027-01-15',
+                'tanggal_selesai' => '2027-01-15',
+                'penanggung_jawab' => 'Bdn. Anisa Rahmawati, M.Keb.',
+                'mitra' => 'Posyandu Mawar Merah',
+                'jumlah_peserta' => 25,
+                'peserta_rincian' => '25 ibu nifas',
+                'gambar' => 'pengabdian_posyandu.jpg',
+                'gambar_alt' => 'Rencana edukasi pijat bayi dan perawatan neonatal',
+                'gambar_keterangan' => 'Rencana kegiatan edukasi pijat bayi di Posyandu Mawar Merah.',
+                'status' => CommunityService::STATUS_DRAFT,
+            ],
+        ];
+
+        foreach ($kegiatan as $item) {
+            CommunityService::updateOrCreate(
+                ['slug' => $item['slug']],
+                $item
+            );
+        }
+    }
+}
