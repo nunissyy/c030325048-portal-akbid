@@ -8,8 +8,7 @@ Tugas: bangun FRONTEND halaman publik saja.
 - Responsif: rapi di lebar 360 px dan 1366 px, menu jadi hamburger di HP,
   kartu dan tabel menyesuaikan tanpa geser ke samping pada halaman
 - Isi contoh sewajarnya akademi kebidanan
-- Nama kampus: Akademi Kebidanan Cendekia Medika. Di footer tulis
-  "Proyek UAS, data contoh"
+- Nama kampus: Akademi Kebidanan Cendekia Medika.
 - Data contoh disiapkan di controller; belum ada migration
 Tampilkan rencana dulu. Setelah disetujui, kerjakan, jalankan npm run build,
 dan periksa semua route.

@@ -107,7 +107,6 @@
             <p class="font-body text-body-sm text-on-primary">
                 © 2026 Akademi Kebidanan Cendekia Medika. Seluruh hak cipta dilindungi.
             </p>
-            <p class="font-label text-label-sm text-on-primary/80">Proyek UAS, data contoh</p>
         </div>
     </div>
 </footer>
