@@ -6,7 +6,7 @@
 
 <a href="{{ route('berita.show', $berita['slug']) }}"
    class="group flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-card shadow-sm transition-all duration-150 hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-    <img src="{{ asset('images/' . $berita['gambar']) }}"
+    <img src="{{ \App\Support\Media::url($berita['gambar'], 'hero_midwifery_students.jpg') }}"
          alt="{{ $berita['gambar_alt'] ?? $berita['judul'] }}"
          class="h-44 w-full object-cover sm:h-48"
          loading="lazy">

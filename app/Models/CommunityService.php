@@ -81,4 +81,13 @@ class CommunityService extends Model
                 ->orWhereLike('lokasi', $pola);
         });
     }
+
+    /**
+     * Menerima pencarian rute berdasarkan slug atau ID.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where($field ?? $this->getRouteKeyName(), $value)->first()
+            ?? (ctype_digit((string) $value) ? $this->whereKey($value)->first() : null);
+    }
 }

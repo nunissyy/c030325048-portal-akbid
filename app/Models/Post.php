@@ -79,4 +79,33 @@ class Post extends Model
     {
         return $query->where('tipe', $tipe);
     }
+
+    /**
+     * Pencarian berita/pengumuman berdasarkan judul, ringkasan, atau kategori.
+     */
+    public function scopeCari(Builder $query, ?string $kataKunci): Builder
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function (Builder $subQuery) use ($pola) {
+            $subQuery->whereLike('judul', $pola)
+                ->orWhereLike('ringkasan', $pola)
+                ->orWhereLike('kategori', $pola);
+        });
+    }
+
+    /**
+     * Menerima pencarian rute berdasarkan slug atau ID.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where($field ?? $this->getRouteKeyName(), $value)->first()
+            ?? (ctype_digit((string) $value) ? $this->whereKey($value)->first() : null);
+    }
 }

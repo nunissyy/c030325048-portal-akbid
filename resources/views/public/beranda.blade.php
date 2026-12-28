@@ -21,7 +21,7 @@
                  x-transition:leave-start="opacity-100"
                  x-transition:leave-end="opacity-0"
                  class="relative flex min-h-[460px] items-center sm:min-h-[520px]">
-                <img src="{{ asset('images/' . $slide['gambar']) }}"
+                <img src="{{ \App\Support\Media::url($slide['gambar'], 'hero_midwifery_students.jpg') }}"
                      alt="{{ $slide['alt'] }}"
                      class="absolute inset-0 h-full w-full object-cover">
                 <div class="absolute inset-0 bg-ink/60"></div>
@@ -45,10 +45,12 @@
                         </p>
 
                         <div class="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
-                            <a href="{{ $slide['cta_utama']['url'] }}"
-                               class="inline-flex items-center justify-center rounded-[10px] bg-primary px-5 py-3 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
-                                {{ $slide['cta_utama']['label'] }}
-                            </a>
+                            @if ($slide['cta_utama'])
+                                <a href="{{ $slide['cta_utama']['url'] }}"
+                                   class="inline-flex items-center justify-center rounded-[10px] bg-primary px-5 py-3 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+                                    {{ $slide['cta_utama']['label'] }}
+                                </a>
+                            @endif
 
                             @if ($slide['cta_kedua'])
                                 <a href="{{ $slide['cta_kedua']['url'] }}"
@@ -92,51 +94,40 @@
     </section>
 
     {{-- 2. Sambutan Pimpinan --}}
-    <section id="sambutan" class="bg-surface py-section-sm sm:py-section-lg">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-gutter-xl">
-                <div class="mx-auto w-full max-w-xs lg:col-span-4 lg:max-w-none">
-                    <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-card shadow-sm">
-                        <img src="{{ asset('images/' . $sambutan['foto']) }}"
-                             alt="{{ $sambutan['alt'] }}"
-                             class="aspect-[3/4] w-full object-cover"
-                             loading="lazy">
-                        <div class="border-t border-outline-variant bg-surface-card p-4">
-                            <p class="font-title text-title-md text-on-surface">{{ $sambutan['nama'] }}</p>
-                            <p class="font-body text-body-sm text-on-surface-muted">{{ $sambutan['jabatan'] }}</p>
+    @if ($sambutan)
+        <section id="sambutan" class="bg-surface py-section-sm sm:py-section-lg">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-gutter-xl">
+                    <div class="mx-auto w-full max-w-xs lg:col-span-4 lg:max-w-none">
+                        <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-card shadow-sm">
+                            <img src="{{ \App\Support\Media::url($sambutan['foto'], 'director_portrait.jpg') }}"
+                                 alt="{{ $sambutan['alt'] }}"
+                                 class="aspect-[3/4] w-full object-cover"
+                                 loading="lazy">
+                            <div class="border-t border-outline-variant bg-surface-card p-4">
+                                <p class="font-title text-title-md text-on-surface">{{ $sambutan['badge'] }}</p>
+                                <p class="font-body text-body-sm text-on-surface-muted">Akademi Kebidanan Cendekia Medika</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="flex min-w-0 flex-col gap-4 lg:col-span-8 lg:pl-4">
-                    <x-badge class="self-start">{{ $sambutan['badge'] }}</x-badge>
+                    <div class="flex min-w-0 flex-col gap-4 lg:col-span-8 lg:pl-4">
+                        <x-badge class="self-start">{{ $sambutan['badge'] }}</x-badge>
 
-                    <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance sm:text-headline-lg">
-                        {{ $sambutan['judul'] }}
-                    </h2>
+                        <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance sm:text-headline-lg">
+                            {{ $sambutan['judul'] }}
+                        </h2>
 
-                    <p class="max-w-prose font-body text-body-md text-on-surface text-pretty leading-relaxed sm:text-body-lg">
-                        {{ $sambutan['paragraf'][0] }}
-                    </p>
-
-                    <p class="max-w-prose font-body text-body-md text-on-surface-muted text-pretty leading-relaxed">
-                        {{ $sambutan['paragraf'][1] }}
-                    </p>
-
-                    <div class="grid grid-cols-1 gap-4 border-t border-outline-variant pt-4 sm:grid-cols-3 sm:gap-gutter-lg">
-                        @foreach ($sambutan['statistik'] as $stat)
-                            <div>
-                                <p class="font-headline text-headline-sm text-primary tabular-nums sm:text-headline-md">
-                                    {{ $stat['nilai'] }}
-                                </p>
-                                <p class="font-body text-body-sm text-on-surface-muted">{{ $stat['label'] }}</p>
-                            </div>
+                        @foreach ($sambutan['paragraf'] as $paragraf)
+                            <p class="max-w-prose font-body text-body-md {{ $loop->first ? 'text-on-surface sm:text-body-lg' : 'text-on-surface-muted' }} text-pretty leading-relaxed">
+                                {{ $paragraf }}
+                            </p>
                         @endforeach
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     {{-- 3. Berita Terbaru & Pengumuman --}}
     <section class="bg-surface-alt py-section-sm sm:py-section-lg">
@@ -207,11 +198,17 @@
                     <x-badge class="self-start">Pendidikan Vokasi</x-badge>
 
                     <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance sm:text-headline-lg">
-                        Program Studi Diploma III Kebidanan
+                        {{ $prodi['nama'] ?: 'Program Studi' }}
                     </h2>
 
                     <p class="font-body text-body-md text-on-surface text-pretty leading-relaxed">
-                        Terakreditasi <strong>Baik Sekali</strong> oleh LAM-PTKes. Kurikulum memadukan 60% praktik laboratorium dan klinik serta 40% teori kebidanan selama 6 semester.
+                        @if ($prodi['akreditasi'] !== '')
+                            Terakreditasi <strong>{{ $prodi['akreditasi'] }}</strong>
+                        @endif
+                        @if ($prodi['masa_studi'] !== '')
+                            dengan masa studi {{ $prodi['masa_studi'] }}.
+                        @endif
+                        Kurikulum memadukan teori kebidanan, praktik laboratorium, dan praktik klinik di lahan mitra.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">

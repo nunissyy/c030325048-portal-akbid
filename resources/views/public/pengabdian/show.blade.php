@@ -45,7 +45,7 @@
                     </header>
 
                     <figure class="overflow-hidden rounded-md border border-outline-variant bg-surface-card">
-                        <img src="{{ asset('images/' . $kegiatan['gambar']) }}"
+                        <img src="{{ \App\Support\Media::url($kegiatan['gambar'], 'hero_community_service.jpg') }}"
                              alt="{{ $kegiatan['gambar_alt'] ?? $kegiatan['judul'] }}"
                              class="aspect-[16/9] w-full object-cover">
                         @if (! empty($kegiatan['gambar_keterangan']))

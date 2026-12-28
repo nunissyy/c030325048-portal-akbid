@@ -1,7 +1,7 @@
 @props(['fasilitas', 'ringkas' => false])
 
 <article class="flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-card shadow-sm">
-    <img src="{{ asset('images/' . $fasilitas['gambar']) }}"
+    <img src="{{ \App\Support\Media::url($fasilitas['gambar'], 'hero_midwifery_students.jpg') }}"
          alt="{{ $fasilitas['alt'] ?? $fasilitas['nama'] }}"
          class="{{ $ringkas ? 'h-40' : 'h-48' }} w-full object-cover"
          loading="lazy">

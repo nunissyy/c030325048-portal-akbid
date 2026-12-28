@@ -58,4 +58,23 @@ class User extends Authenticatable
     {
         return $this->role === self::ROLE_EDITOR;
     }
+
+    /**
+     * Pencarian pengguna berdasarkan nama atau email.
+     */
+    public function scopeCari($query, ?string $kataKunci)
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function ($subQuery) use ($pola) {
+            $subQuery->whereLike('name', $pola)
+                ->orWhereLike('email', $pola);
+        });
+    }
 }

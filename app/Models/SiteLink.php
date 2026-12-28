@@ -50,4 +50,24 @@ class SiteLink extends Model
     {
         return $query->orderBy('urutan')->orderBy('id');
     }
+
+    /**
+     * Pencarian tautan berdasarkan label, kategori, atau URL.
+     */
+    public function scopeCari(Builder $query, ?string $kataKunci): Builder
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function (Builder $subQuery) use ($pola) {
+            $subQuery->whereLike('label', $pola)
+                ->orWhereLike('kategori', $pola)
+                ->orWhereLike('url', $pola);
+        });
+    }
 }

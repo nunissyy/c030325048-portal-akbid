@@ -70,4 +70,33 @@ class StudyProgram extends Model
     {
         return $query->orderBy('urutan')->orderBy('id');
     }
+
+    /**
+     * Pencarian program studi berdasarkan nama, gelar, atau akreditasi.
+     */
+    public function scopeCari(Builder $query, ?string $kataKunci): Builder
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function (Builder $subQuery) use ($pola) {
+            $subQuery->whereLike('nama', $pola)
+                ->orWhereLike('gelar', $pola)
+                ->orWhereLike('akreditasi', $pola);
+        });
+    }
+
+    /**
+     * Menerima pencarian rute berdasarkan slug atau ID.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where($field ?? $this->getRouteKeyName(), $value)->first()
+            ?? (ctype_digit((string) $value) ? $this->whereKey($value)->first() : null);
+    }
 }

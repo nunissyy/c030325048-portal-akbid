@@ -51,4 +51,24 @@ class Facility extends Model
     {
         return $query->orderBy('urutan')->orderBy('id');
     }
+
+    /**
+     * Pencarian fasilitas berdasarkan nama, lokasi, atau deskripsi.
+     */
+    public function scopeCari(Builder $query, ?string $kataKunci): Builder
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function (Builder $subQuery) use ($pola) {
+            $subQuery->whereLike('nama', $pola)
+                ->orWhereLike('lokasi', $pola)
+                ->orWhereLike('deskripsi', $pola);
+        });
+    }
 }

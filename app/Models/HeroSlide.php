@@ -55,4 +55,24 @@ class HeroSlide extends Model
     {
         return $query->orderBy('urutan')->orderBy('id');
     }
+
+    /**
+     * Pencarian slide berdasarkan judul, badge, atau deskripsi.
+     */
+    public function scopeCari(Builder $query, ?string $kataKunci): Builder
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function (Builder $subQuery) use ($pola) {
+            $subQuery->whereLike('judul', $pola)
+                ->orWhereLike('badge', $pola)
+                ->orWhereLike('deskripsi', $pola);
+        });
+    }
 }

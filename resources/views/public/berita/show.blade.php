@@ -43,7 +43,7 @@
                     </header>
 
                     <figure class="overflow-hidden rounded-md border border-outline-variant bg-surface-card">
-                        <img src="{{ asset('images/' . $berita['gambar']) }}"
+                        <img src="{{ \App\Support\Media::url($berita['gambar'], 'hero_midwifery_students.jpg') }}"
                              alt="{{ $berita['gambar_alt'] ?? $berita['judul'] }}"
                              class="aspect-[16/9] w-full object-cover">
                         @if (! empty($berita['gambar_keterangan']))

@@ -3,7 +3,7 @@
 @section('title', 'Profil — Akademi Kebidanan Cendekia Medika')
 
 @section('content')
-    <x-page-header title="Profil Akademi Kebidanan Cendekia Medika"
+    <x-page-header :title="$profil['judul'] ?: 'Profil Akademi Kebidanan Cendekia Medika'"
                    :description="$profil['singkat']"
                    :breadcrumb="['Beranda' => route('beranda'), 'Profil' => null]" />
 
@@ -21,30 +21,24 @@
                     </p>
                 @endforeach
 
-                <div class="grid grid-cols-1 gap-4 border-t border-outline-variant pt-4 sm:grid-cols-3">
-                    @foreach ($profil['nilai'] as $nilai)
-                        <div class="rounded-md border border-outline-variant bg-surface-card p-4 shadow-sm">
-                            <h3 class="font-title text-title-md text-primary">{{ $nilai['judul'] }}</h3>
-                            <p class="mt-1 font-body text-body-sm text-on-surface-muted">{{ $nilai['deskripsi'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
             </div>
 
             <div class="min-w-0 lg:col-span-5">
-                <div class="overflow-hidden rounded-md border border-outline-variant bg-surface-card shadow-sm">
-                    <img src="{{ asset('images/' . $sambutan['foto']) }}"
-                         alt="{{ $sambutan['alt'] }}"
-                         class="h-72 w-full object-cover object-top sm:h-80"
-                         loading="lazy">
-                    <div class="border-t border-outline-variant p-4 sm:p-gutter-lg">
-                        <p class="font-title text-title-lg text-on-surface">{{ $sambutan['nama'] }}</p>
-                        <p class="font-body text-body-sm text-on-surface-muted">{{ $sambutan['jabatan'] }}</p>
-                        <p class="mt-3 font-body text-body-sm text-on-surface leading-relaxed">
-                            "{{ $sambutan['judul'] }}"
-                        </p>
+                @if ($sambutan)
+                    <div class="overflow-hidden rounded-md border border-outline-variant bg-surface-card shadow-sm">
+                        <img src="{{ \App\Support\Media::url($sambutan['foto'], 'director_portrait.jpg') }}"
+                             alt="{{ $sambutan['alt'] }}"
+                             class="h-72 w-full object-cover object-top sm:h-80"
+                             loading="lazy">
+                        <div class="border-t border-outline-variant p-4 sm:p-gutter-lg">
+                            <p class="font-title text-title-lg text-on-surface">{{ $sambutan['badge'] }}</p>
+                            <p class="font-body text-body-sm text-on-surface-muted">Akademi Kebidanan Cendekia Medika</p>
+                            <p class="mt-3 font-body text-body-sm text-on-surface leading-relaxed">
+                                "{{ $sambutan['judul'] }}"
+                            </p>
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </section>

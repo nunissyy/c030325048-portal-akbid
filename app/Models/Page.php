@@ -41,4 +41,33 @@ class Page extends Model
     {
         return $query->where('status', self::STATUS_PUBLISHED);
     }
+
+    /**
+     * Pencarian halaman berdasarkan judul, subjudul, atau isi.
+     */
+    public function scopeCari(Builder $query, ?string $kataKunci): Builder
+    {
+        $kataKunci = trim((string) $kataKunci);
+
+        if ($kataKunci === '') {
+            return $query;
+        }
+
+        $pola = '%'.$kataKunci.'%';
+
+        return $query->where(function (Builder $subQuery) use ($pola) {
+            $subQuery->whereLike('judul', $pola)
+                ->orWhereLike('subjudul', $pola)
+                ->orWhereLike('isi', $pola);
+        });
+    }
+
+    /**
+     * Menerima pencarian rute berdasarkan slug atau ID.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where($field ?? $this->getRouteKeyName(), $value)->first()
+            ?? (ctype_digit((string) $value) ? $this->whereKey($value)->first() : null);
+    }
 }

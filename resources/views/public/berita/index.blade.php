@@ -91,7 +91,7 @@
                         <a href="{{ route('berita.show', $beritaUtama['slug']) }}"
                            class="group grid grid-cols-1 items-stretch overflow-hidden rounded-md border border-outline-variant bg-surface-card shadow-sm transition-all duration-150 hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:grid-cols-12">
                             <div class="min-w-0 lg:col-span-6">
-                                <img src="{{ asset('images/' . $beritaUtama['gambar']) }}"
+                                <img src="{{ \App\Support\Media::url($beritaUtama['gambar'], 'hero_midwifery_students.jpg') }}"
                                      alt="{{ $beritaUtama['gambar_alt'] ?? $beritaUtama['judul'] }}"
                                      class="h-64 w-full object-cover sm:h-72 lg:h-full"
                                      loading="lazy">
