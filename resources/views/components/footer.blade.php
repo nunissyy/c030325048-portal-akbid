@@ -39,7 +39,7 @@
                     <li><a href="#" class="font-body text-body-sm text-on-primary underline-offset-4 transition-all duration-150 hover:underline hover:decoration-tertiary">E-Learning Kebidanan</a></li>
                     <li><a href="#" class="font-body text-body-sm text-on-primary underline-offset-4 transition-all duration-150 hover:underline hover:decoration-tertiary">Perpustakaan Digital</a></li>
                     <li><a href="#" class="font-body text-body-sm text-on-primary underline-offset-4 transition-all duration-150 hover:underline hover:decoration-tertiary">Portal Alumni</a></li>
-                    <li><a href="#" class="font-body text-body-sm text-on-primary underline-offset-4 transition-all duration-150 hover:underline hover:decoration-tertiary">Portal Admin</a></li>
+                    <li><a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="font-body text-body-sm text-on-primary underline-offset-4 transition-all duration-150 hover:underline hover:decoration-tertiary">Portal Admin</a></li>
                 </ul>
             </div>
 

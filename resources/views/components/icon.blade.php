@@ -85,6 +85,53 @@
             <circle cx="12" cy="12" r="5" />
             <circle cx="12" cy="12" r="1" />
             @break
+        @case('dashboard')
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            @break
+        @case('newspaper')
+            <path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5Z" />
+            <path d="M19 9h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2" />
+            <path d="M8 9h7M8 13h7M8 17h4" />
+            @break
+        @case('campaign')
+            <path d="m3 11 15-7v16l-15-7v-2Z" />
+            <path d="M8 13v5a2 2 0 0 0 4 0v-3" />
+            @break
+        @case('volunteer_activism')
+            <path d="M12 8.5c-1-1.6-3.6-2.4-5.4-.8-1.6 1.5-1.6 4 .1 5.5L12 18l5.3-4.8c1.7-1.5 1.7-4 .1-5.5-1.8-1.6-4.4-.8-5.4.8Z" />
+            <path d="M8 21h8" />
+            @break
+        @case('open_in_new')
+            <path d="M14 4h6v6M20 4l-9 9" />
+            <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+            @break
+        @case('logout')
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="m16 17 5-5-5-5M21 12H9" />
+            @break
+        @case('login')
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <path d="m10 17 5-5-5-5M15 12H3" />
+            @break
+        @case('lock')
+            <rect x="4" y="10" width="16" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            @break
+        @case('visibility')
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+            @break
+        @case('visibility_off')
+            <path d="m3 3 18 18" />
+            <path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a16.6 16.6 0 0 1-3.1 4.3M6.2 6.2A16.7 16.7 0 0 0 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1" />
+            <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+            @break
+        @case('add')
+            <path d="M12 5v14M5 12h14" />
+            @break
         @default
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8v5M12 16h.01" />

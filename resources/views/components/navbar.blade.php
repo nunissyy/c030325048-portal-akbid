@@ -34,10 +34,17 @@
         </nav>
 
         <div class="hidden items-center gap-2 lg:flex">
-            <a href="#" title="Halaman admin akan tersedia pada tahap berikutnya"
-               class="rounded px-3 py-2 font-label text-label-md text-on-primary transition-colors duration-150 hover:bg-primary-hover">
-                Login Admin
-            </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}"
+                   class="rounded px-3 py-2 font-label text-label-md text-on-primary transition-colors duration-150 hover:bg-primary-hover">
+                    Dashboard Admin
+                </a>
+            @else
+                <a href="{{ route('login') }}"
+                   class="rounded px-3 py-2 font-label text-label-md text-on-primary transition-colors duration-150 hover:bg-primary-hover">
+                    Login Admin
+                </a>
+            @endauth
             <a href="{{ route('program-studi') }}"
                class="inline-flex items-center justify-center rounded-[10px] bg-tertiary px-3 py-2.5 font-label text-label-md text-on-tertiary transition-opacity duration-150 hover:opacity-90">
                 Info PMB 2027
@@ -76,10 +83,17 @@
             @endforeach
 
             <div class="mt-2 flex flex-col gap-2 border-t border-on-primary/15 pt-3 sm:flex-row">
-                <a href="#" title="Halaman admin akan tersedia pada tahap berikutnya"
-                   class="inline-flex flex-1 items-center justify-center rounded px-3 py-2.5 font-label text-label-md text-on-primary ring-1 ring-inset ring-on-primary/30 transition-colors hover:bg-primary-hover">
-                    Login Admin
-                </a>
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" @click="close()"
+                       class="inline-flex flex-1 items-center justify-center rounded px-3 py-2.5 font-label text-label-md text-on-primary ring-1 ring-inset ring-on-primary/30 transition-colors hover:bg-primary-hover">
+                        Dashboard Admin
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" @click="close()"
+                       class="inline-flex flex-1 items-center justify-center rounded px-3 py-2.5 font-label text-label-md text-on-primary ring-1 ring-inset ring-on-primary/30 transition-colors hover:bg-primary-hover">
+                        Login Admin
+                    </a>
+                @endauth
                 <a href="{{ route('program-studi') }}" @click="close()"
                    class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-tertiary px-3 py-2.5 font-label text-label-md text-on-tertiary transition-opacity hover:opacity-90">
                     Info PMB 2027
