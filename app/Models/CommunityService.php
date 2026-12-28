@@ -77,8 +77,8 @@ class CommunityService extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('judul', $pola)
-                ->orWhereLike('lokasi', $pola);
+            $subQuery->whereLike('judul', $pola, caseSensitive: false)
+                ->orWhereLike('lokasi', $pola, caseSensitive: false);
         });
     }
 

@@ -67,9 +67,9 @@ class Testimonial extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('nama', $pola)
-                ->orWhereLike('peran', $pola)
-                ->orWhereLike('kutipan', $pola);
+            $subQuery->whereLike('nama', $pola, caseSensitive: false)
+                ->orWhereLike('peran', $pola, caseSensitive: false)
+                ->orWhereLike('kutipan', $pola, caseSensitive: false);
         });
     }
 }

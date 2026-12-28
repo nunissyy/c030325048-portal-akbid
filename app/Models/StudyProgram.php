@@ -85,9 +85,9 @@ class StudyProgram extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('nama', $pola)
-                ->orWhereLike('gelar', $pola)
-                ->orWhereLike('akreditasi', $pola);
+            $subQuery->whereLike('nama', $pola, caseSensitive: false)
+                ->orWhereLike('gelar', $pola, caseSensitive: false)
+                ->orWhereLike('akreditasi', $pola, caseSensitive: false);
         });
     }
 

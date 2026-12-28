@@ -73,8 +73,8 @@ class User extends Authenticatable
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function ($subQuery) use ($pola) {
-            $subQuery->whereLike('name', $pola)
-                ->orWhereLike('email', $pola);
+            $subQuery->whereLike('name', $pola, caseSensitive: false)
+                ->orWhereLike('email', $pola, caseSensitive: false);
         });
     }
 }

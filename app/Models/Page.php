@@ -56,9 +56,9 @@ class Page extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('judul', $pola)
-                ->orWhereLike('subjudul', $pola)
-                ->orWhereLike('isi', $pola);
+            $subQuery->whereLike('judul', $pola, caseSensitive: false)
+                ->orWhereLike('subjudul', $pola, caseSensitive: false)
+                ->orWhereLike('isi', $pola, caseSensitive: false);
         });
     }
 

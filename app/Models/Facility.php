@@ -66,9 +66,9 @@ class Facility extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('nama', $pola)
-                ->orWhereLike('lokasi', $pola)
-                ->orWhereLike('deskripsi', $pola);
+            $subQuery->whereLike('nama', $pola, caseSensitive: false)
+                ->orWhereLike('lokasi', $pola, caseSensitive: false)
+                ->orWhereLike('deskripsi', $pola, caseSensitive: false);
         });
     }
 }

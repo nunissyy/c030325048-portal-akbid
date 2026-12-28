@@ -70,9 +70,9 @@ class HeroSlide extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('judul', $pola)
-                ->orWhereLike('badge', $pola)
-                ->orWhereLike('deskripsi', $pola);
+            $subQuery->whereLike('judul', $pola, caseSensitive: false)
+                ->orWhereLike('badge', $pola, caseSensitive: false)
+                ->orWhereLike('deskripsi', $pola, caseSensitive: false);
         });
     }
 }

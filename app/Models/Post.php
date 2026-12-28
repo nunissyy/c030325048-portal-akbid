@@ -94,9 +94,9 @@ class Post extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('judul', $pola)
-                ->orWhereLike('ringkasan', $pola)
-                ->orWhereLike('kategori', $pola);
+            $subQuery->whereLike('judul', $pola, caseSensitive: false)
+                ->orWhereLike('ringkasan', $pola, caseSensitive: false)
+                ->orWhereLike('kategori', $pola, caseSensitive: false);
         });
     }
 

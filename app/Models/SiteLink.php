@@ -65,9 +65,9 @@ class SiteLink extends Model
         $pola = '%'.$kataKunci.'%';
 
         return $query->where(function (Builder $subQuery) use ($pola) {
-            $subQuery->whereLike('label', $pola)
-                ->orWhereLike('kategori', $pola)
-                ->orWhereLike('url', $pola);
+            $subQuery->whereLike('label', $pola, caseSensitive: false)
+                ->orWhereLike('kategori', $pola, caseSensitive: false)
+                ->orWhereLike('url', $pola, caseSensitive: false);
         });
     }
 }
