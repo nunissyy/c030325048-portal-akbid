@@ -2,8 +2,165 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Palet warna Cendekia Medika */
+    --color-sage: #547A63;
+    --color-green: #8EAD91;
+    --color-dusty-pink: #E8B9C3;
+    --color-soft-pink: #F8EFF0;
+    --color-cream: #F8F8F3;
+    --color-ink: #24302A;
+
+    --color-primary: #547A63;
+    --color-on-primary: #FFFFFF;
+    --color-primary-hover: #416650;
+    --color-primary-container: #E6F4EB;
+    --color-on-primary-container: #121E18;
+
+    --color-secondary: #8EAD91;
+    --color-on-secondary: #121E18;
+    --color-tertiary: #E8B9C3;
+    --color-on-tertiary: #24302A;
+
+    --color-surface: #F8F8F3;
+    --color-surface-alt: #F8EFF0;
+    --color-surface-card: #FFFFFF;
+    --color-surface-subtle: #ECF3EB;
+    --color-on-surface: #24302A;
+    --color-on-surface-muted: #54615A;
+
+    --color-outline: #BCCAC1;
+    --color-outline-variant: #D8E6DD;
+
+    --color-success: #294E3A;
+    --color-on-success: #FFFFFF;
+    --color-warning: #8C5A00;
+    --color-on-warning: #FFFFFF;
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+
+    /* Tipografi */
+    --font-display: 'Charis SIL', Georgia, serif;
+    --font-headline: 'Charis SIL', Georgia, serif;
+    --font-title: 'Lato', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Lato', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Lato', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+    --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+
+    --text-display-lg: 48px;
+    --text-display-lg--line-height: 56px;
+    --text-display-lg--letter-spacing: -0.5px;
+    --text-display-lg--font-weight: 700;
+
+    --text-display-lg-mobile: 32px;
+    --text-display-lg-mobile--line-height: 40px;
+    --text-display-lg-mobile--letter-spacing: -0.25px;
+    --text-display-lg-mobile--font-weight: 700;
+
+    --text-headline-lg: 36px;
+    --text-headline-lg--line-height: 44px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 700;
+
+    --text-headline-lg-mobile: 28px;
+    --text-headline-lg-mobile--line-height: 36px;
+    --text-headline-lg-mobile--letter-spacing: 0px;
+    --text-headline-lg-mobile--font-weight: 700;
+
+    --text-headline-md: 28px;
+    --text-headline-md--line-height: 36px;
+    --text-headline-md--font-weight: 700;
+
+    --text-headline-sm: 22px;
+    --text-headline-sm--line-height: 30px;
+    --text-headline-sm--font-weight: 700;
+
+    --text-title-lg: 20px;
+    --text-title-lg--line-height: 28px;
+    --text-title-lg--font-weight: 700;
+
+    --text-title-md: 16px;
+    --text-title-md--line-height: 24px;
+    --text-title-md--font-weight: 700;
+
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 28px;
+    --text-body-md: 16px;
+    --text-body-md--line-height: 26px;
+    --text-body-sm: 14px;
+    --text-body-sm--line-height: 22px;
+
+    --text-label-lg: 15px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0.1px;
+    --text-label-lg--font-weight: 700;
+
+    --text-label-md: 13px;
+    --text-label-md--line-height: 18px;
+    --text-label-md--letter-spacing: 0.2px;
+    --text-label-md--font-weight: 700;
+
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--letter-spacing: 0.3px;
+    --text-label-sm--font-weight: 700;
+
+    --text-mono-sm: 13px;
+    --text-mono-sm--line-height: 18px;
+    --text-mono-sm--font-weight: 500;
+
+    /* Sudut membulat */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* Jarak */
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section-sm: 48px;
+    --spacing-section-lg: 72px;
+    --spacing-page-margin: 32px;
+
+    /* Bayangan lembut */
+    --shadow-soft: 0 8px 24px -6px rgba(36, 48, 42, 0.08);
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-surface);
+        color: var(--color-on-surface);
+        font-family: var(--font-body);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
