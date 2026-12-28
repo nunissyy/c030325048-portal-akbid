@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Cendekia Medika Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Input Field</h1>
+    <p class="font-body text-body-md text-on-surface-muted">
+      Kolom isian formulir untuk halaman login admin, pencarian berita, serta formulir pengelolaan berita dan pengabdian masyarakat.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">text</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Kolom teks standar dengan label yang jelas, border halus, dan teks bantu di bawahnya.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Judul Berita</span>
+        <input type="text" placeholder="Masukkan judul berita resmi" aria-describedby="input-field-text-1-hint" class="w-full rounded border border-outline bg-surface-card px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Maksimal 120 karakter agar tampil rapi di kartu beranda.</span>
+      </label>
+
+      <!-- COMPONENT: input-field-error -->
+      <label data-component-id="input-field-error" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Lokasi Kegiatan</span>
+        <input type="text" placeholder="Contoh: Puskesmas Melati" aria-invalid="true" aria-describedby="input-text-1-error" class="w-full rounded border border-error bg-surface-card px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-error focus:ring-2 focus:ring-error/20 focus:outline-none">
+        <span id="input-text-1-error" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-error">Lokasi kegiatan wajib diisi sebelum dipublikasikan.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">with-icon</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Kolom isian dengan ikon pengarah untuk email login admin atau bilah pencarian arsip.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Resmi Admin</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted absolute left-3 text-title-lg">mail</span>
+          <input type="email" placeholder="admin@cendekiamedika.ac.id" inputmode="email" class="w-full rounded border border-outline bg-surface-card pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gunakan alamat surel institusi yang terdaftar.</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Cendekia Medika Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Button</h1>
+    <p class="font-body text-body-md text-on-surface-muted">
+      Komponen tombol aksi utama dan sekunder untuk portal Akademi Kebidanan Cendekia Medika serta dashboard admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">primary &amp; secondary</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Gunakan varian primary (Sage) untuk aksi utama halaman seperti pendaftaran atau simpan data, dan secondary untuk aksi pendamping.
+    </p>
+    <div class="flex flex-wrap items-end gap-gutter-lg">
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted">Primary Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Daftar Sekarang</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted">Primary Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary opacity-50 cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Tutup</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-card text-primary border border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted">Tertiary</span>
+        <!-- COMPONENT: button-tertiary -->
+        <button
+          data-component-id="button-tertiary"
+          data-component-type="button"
+          data-component-variant="tertiary"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Batal</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted">Destructive</span>
+        <!-- COMPONENT: button-destructive -->
+        <button
+          data-component-id="button-destructive"
+          data-component-type="button"
+          data-component-variant="destructive"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-error text-on-error hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Hapus Data</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">icon</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Tombol ikon ringkas untuk aksi baris tabel, navigasi slider, atau tutup panel dengan atribut aria-label wajib.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Edit item"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-subtle text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">with-icon</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Tombol teks dengan ikon pengarah untuk memperjelas aksi seperti menambah berita atau mengunduh brosur.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Berita</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

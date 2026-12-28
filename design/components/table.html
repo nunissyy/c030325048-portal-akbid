@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Cendekia Medika Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Table</h1>
+    <p class="font-body text-body-md text-on-surface-muted">
+      Komponen tabel data untuk pengelolaan artikel berita dan kegiatan pengabdian masyarakat di dashboard admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">standard</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Tabel baca-saja dengan header lembut dan pemisah baris yang rapi.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="w-full bg-surface-card border border-outline-variant rounded-md overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-lg py-3.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Judul Kegiatan</span>
+              </th>
+              <th scope="col" class="px-gutter-lg py-3.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tanggal</span>
+              </th>
+              <th scope="col" class="px-gutter-lg py-3.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Penyuluhan Gizi Ibu Hamil Desa Mekar</span>
+              </td>
+              <td class="px-gutter-lg py-4 tabular-nums">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">20 Des 2026</span>
+              </td>
+              <td class="px-gutter-lg py-4">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">interactive</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Tabel manajemen konten admin dengan kolom aksi edit dan hapus serta paginasi di bagian bawah.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-interactive -->
+      <div
+        data-component-id="table-interactive"
+        data-component-type="table"
+        data-component-variant="interactive"
+        class="w-full bg-surface-card border border-outline-variant rounded-md overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle border-b border-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="none" class="px-gutter-lg py-3.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Judul Berita</span>
+              </th>
+              <th scope="col" aria-sort="ascending" class="px-gutter-lg py-3.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kategori</span>
+              </th>
+              <th scope="col" class="px-gutter-lg py-3.5 text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Aksi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Yudisium Angkatan XVIII Tahun Akademik 2026</span>
+              </td>
+              <td class="px-gutter-lg py-4">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">Akademik</span>
+              </td>
+              <td class="px-gutter-lg py-4 text-right">
+                <button type="button" aria-label="Edit berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-primary hover:bg-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">selectable</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Tabel dengan kotak centang baris untuk aksi massal pada arsip berita atau laporan pengabdian.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-selectable -->
+      <div
+        data-component-id="table-selectable"
+        data-component-type="table"
+        data-component-variant="selectable"
+        class="w-full bg-surface-card border border-outline-variant rounded-md overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-lg py-3.5 w-12">
+                <input type="checkbox" aria-label="Pilih semua" class="rounded border-outline text-primary focus:ring-primary">
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-lg py-3.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Judul</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr aria-selected="true" class="bg-primary-container/40">
+              <td class="px-gutter-lg py-4">
+                <input type="checkbox" checked aria-label="Pilih baris" class="rounded border-outline text-primary focus:ring-primary">
+              </td>
+              <td class="px-gutter-lg py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Workshop Asuhan Persalinan Normal</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

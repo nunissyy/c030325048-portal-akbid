@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Cendekia Medika Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Card</h1>
+    <p class="font-body text-body-md text-on-surface-muted">
+      Wadah modular untuk menampilkan berita kampus, program studi, fasilitas laboratorium, pengabdian masyarakat, dan ringkasan metrik admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">elevated</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Kartu standar dengan permukaan putih bersih dan tepi halus untuk informasi fasilitas, program studi, atau metrik dashboard.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface-card border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col"
+      >
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Laboratorium Kebidanan Terpadu</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gedung Cendekia Lantai 2</p>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Dilengkapi manekin persalinan modern, inkubator bayi, serta peralatan pemeriksaan kehamilan standar klinis.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">action</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Kartu dengan baris tombol aksi di bagian bawah untuk pengumuman atau item yang memerlukan tindakan langsung.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-surface-card border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Penerimaan Mahasiswa Baru 2027</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gelombang I • 12 Januari – 30 Maret</p>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Pendaftaran jalur reguler dan beasiswa prestasi untuk program Diploma III Kebidanan telah dibuka.
+            </p>
+          </div>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Lihat Jadwal</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">interactive</h2>
+    <p class="font-body text-body-sm text-on-surface-muted mb-6">
+      Kartu yang dapat diklik secara keseluruhan untuk membuka halaman detail berita atau pengabdian masyarakat.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group bg-surface-card border border-outline-variant rounded-md overflow-hidden shadow-sm hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change flex flex-col"
+      >
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Pelatihan Kader Posyandu Desa Sukamaju</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">18 Desember 2026 • Pengabdian</p>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Dosen dan mahasiswi Akbid Cendekia Medika mendampingi pemantauan gizi ibu hamil dan balita.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface-alt border border-outline-variant rounded-md p-gutter-lg hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change flex flex-col gap-gutter-sm cursor-pointer"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Kelola Artikel Berita</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Akses cepat dashboard</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            Klik untuk membuka daftar berita dan formulir publikasi baru.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

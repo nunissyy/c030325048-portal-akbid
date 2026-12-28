@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Berita — Admin Akbid Cendekia Medika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex">
+
+    <!-- Persistent Admin Sidebar (Shared Admin Shell) -->
+    <aside class="w-[260px] shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-on-primary/15 flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">health_and_safety</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary">Cendekia Medika</span>
+            <span class="font-label text-label-sm text-on-primary">Panel Admin Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menu Admin" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary hover:bg-primary-hover hover:text-on-primary transition-colors font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../kelola-berita/KelolaBerita.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary-hover text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Kelola Berita</span>
+          </a>
+          <a href="../kelola-pengabdian/KelolaPengabdian.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary hover:bg-primary-hover hover:text-on-primary transition-colors font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
+            <span>Pengabdian Masyarakat</span>
+          </a>
+          <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary hover:bg-primary-hover hover:text-on-primary transition-colors font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+            <span>Lihat Portal Publik</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-on-primary/20 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-title text-title-md">RD</span>
+          <div class="flex flex-col">
+            <span class="font-title text-body-sm text-on-primary font-bold">Ratna Dewi, M.Keb.</span>
+            <span class="font-body text-label-sm text-on-primary">Admin Humas &amp; LPPM</span>
+          </div>
+        </div>
+        <a href="../login-admin/LoginAdmin.html" class="inline-flex items-center gap-gutter-xs text-on-primary hover:text-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar dari Sesi</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-card border-b border-outline-variant px-gutter-xl py-4 flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kelola Berita</h1>
+          <p class="font-body text-body-sm text-on-surface-muted">Daftar artikel berita kampus serta formulir tambah dan sunting berita</p>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">18 Artikel Tersimpan</span>
+      </header>
+
+      <main class="flex-1 p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Tabel Kelola Berita (7 cols) -->
+        <section class="xl:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full sm:w-72">
+              <span class="sr-only">Cari berita</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted absolute left-3 text-title-md">search</span>
+              <input type="search" placeholder="Cari judul berita..." class="w-full rounded border border-outline bg-surface-card pl-9 pr-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+            <select aria-label="Filter kategori" class="rounded border border-outline bg-surface-card px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option>Semua Kategori</option>
+              <option>Akademik</option>
+              <option>Kemitraan</option>
+              <option>Kemahasiswaan</option>
+              <option>Beasiswa &amp; PMB</option>
+            </select>
+          </div>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-surface-card border border-outline-variant rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-md text-on-surface">Judul Berita</span></th>
+                  <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-md text-on-surface">Kategori</span></th>
+                  <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-md text-on-surface">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-right"><span class="font-label text-label-md text-on-surface">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface transition-colors">
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-body text-body-sm text-on-surface font-bold">Yudisium Angkatan XVIII: 112 Lulusan Siap Mengabdi</p>
+                    <p class="font-body text-label-sm text-on-surface-muted tabular-nums">22 Des 2026</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">Akademik</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span></td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" aria-label="Edit berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-primary hover:bg-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Hapus berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-error hover:bg-surface-alt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface transition-colors">
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-body text-body-sm text-on-surface font-bold">Workshop Kegawatdaruratan Maternal RSUD Mitra Sehat</p>
+                    <p class="font-body text-label-sm text-on-surface-muted tabular-nums">15 Des 2026</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kemitraan</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span></td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" aria-label="Edit berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-primary hover:bg-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Hapus berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-error hover:bg-surface-alt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface transition-colors">
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-body text-body-sm text-on-surface font-bold">Penambahan 6 Unit Manekin Simulasi Persalinan</p>
+                    <p class="font-body text-label-sm text-on-surface-muted tabular-nums">10 Des 2026</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">Akademik</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span></td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" aria-label="Edit berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-primary hover:bg-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Hapus berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-error hover:bg-surface-alt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface transition-colors">
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-body text-body-sm text-on-surface font-bold">Kuota Beasiswa Prestasi Yayasan 2027 Dibuka</p>
+                    <p class="font-body text-label-sm text-on-surface-muted tabular-nums">12 Nov 2026</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">Beasiswa &amp; PMB</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-alt text-on-surface font-label text-label-sm">Draf</span></td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" aria-label="Edit berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-primary hover:bg-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Hapus berita" class="inline-flex items-center justify-center w-8 h-8 rounded text-error hover:bg-surface-alt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Form Kelola Berita (5 cols) -->
+        <section class="xl:col-span-5 bg-surface-card border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline-variant">
+            <h2 class="font-headline text-headline-sm text-on-surface">Form Tambah / Sunting Berita</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Isi rincian artikel untuk dipublikasikan ke portal publik</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Judul Berita</span>
+              <input type="text" placeholder="Contoh: Pembukaan Kuliah Umum Kebidanan 2027" class="w-full rounded border border-outline bg-surface-card px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Kategori</span>
+                <select class="w-full rounded border border-outline bg-surface-card px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  <option>Akademik</option>
+                  <option>Kemitraan</option>
+                  <option>Kemahasiswaan</option>
+                  <option>Beasiswa &amp; PMB</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Tanggal Terbit</span>
+                <input type="date" value="2026-12-26" class="w-full rounded border border-outline bg-surface-card px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Ringkasan Singkat</span>
+              <textarea rows="2" placeholder="Ringkasan 1-2 kalimat untuk pratinjau kartu berita" class="w-full rounded border border-outline bg-surface-card px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Isi Lengkap Berita</span>
+              <textarea rows="4" placeholder="Tulis isi artikel berita secara lengkap..." class="w-full rounded border border-outline bg-surface-card px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+            </label>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface">Terbitkan langsung</span>
+              </label>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="reset" class="px-gutter-md py-2 rounded text-primary hover:bg-primary-container font-label text-label-md">Reset</button>
+                <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap shrink-0 px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+                  <span data-design-text-token="label-md">Simpan Berita</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>

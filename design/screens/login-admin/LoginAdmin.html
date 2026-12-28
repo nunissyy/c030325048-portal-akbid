@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Akademi Kebidanan Cendekia Medika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col justify-between bg-surface-alt">
+    <!-- Top minimal bar -->
+    <div class="max-w-7xl w-full mx-auto px-gutter-xl pt-gutter-lg flex items-center justify-between">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-gutter-xs text-success hover:text-on-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Portal Publik</span>
+      </a>
+      <span class="font-mono text-mono-sm text-on-surface-muted">PORTAL ADMIN AKADEMIK</span>
+    </div>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-md bg-surface-card border border-outline-variant rounded-lg shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <span class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">health_and_safety</span>
+          </span>
+          <div>
+            <p class="font-label text-label-sm text-success uppercase tracking-wider">Akademi Kebidanan Cendekia Medika</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1">Masuk Panel Admin</h1>
+          </div>
+        </div>
+
+        <form action="../dashboard-admin/DashboardAdmin.html" class="flex flex-col gap-gutter-md">
+          <!-- Email -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Institusi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted absolute left-3 text-title-lg">mail</span>
+              <input type="email" required value="humas@cendekiamedika.ac.id" placeholder="admin@cendekiamedika.ac.id" inputmode="email" class="w-full rounded border border-outline bg-surface-card pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Password with reveal -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kata Sandi</label>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted absolute left-3 text-title-lg">lock</span>
+              <input id="admin-password" type="password" required value="Cendekia2026!" autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full rounded border border-outline bg-surface-card pl-10 pr-12 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <button type="button" id="toggle-password" aria-label="Tampilkan kata sandi" class="absolute right-2.5 w-8 h-8 rounded text-on-surface-muted hover:text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-muted">Ingat perangkat ini</span>
+            </label>
+            <a href="#lupa-sandi" class="font-label text-label-sm text-success hover:text-primary-hover">Lupa kata sandi?</a>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Dashboard</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline-variant text-center">
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Kendala akses akun? Hubungi Unit TI di <span class="font-mono text-mono-sm text-on-surface">it@cendekiamedika.ac.id</span>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-gutter-lg text-center">
+      <p class="font-body text-body-sm text-on-surface-muted">© 2026 Akademi Kebidanan Cendekia Medika</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-password');
+      var input = document.getElementById('admin-password');
+      if (btn && input) {
+        btn.addEventListener('click', function () {
+          var isPass = input.type === 'password';
+          input.type = isPass ? 'text' : 'password';
+          btn.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
