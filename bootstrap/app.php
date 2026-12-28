@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
         ]);
 
+        $middleware->trustProxies(at: '*');
+
         // Pengunjung yang belum masuk diarahkan ke halaman login.
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 
