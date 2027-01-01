@@ -50,6 +50,39 @@ class TahapDuaAuthTest extends TestCase
             ->assertSee($admin->name);
     }
 
+    public function test_login_dengan_email_dan_kata_sandi_kosong_masuk_sebagai_admin(): void
+    {
+        $admin = User::factory()->admin()->create();
+        User::factory()->editor()->create();
+
+        $this->post(route('login.store'), [
+            'email' => '',
+            'password' => '',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
+
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Dashboard Admin')
+            ->assertSee($admin->name);
+    }
+
+    public function test_login_tanpa_kredensial_gagal_jika_akun_admin_belum_ada(): void
+    {
+        User::factory()->editor()->create();
+
+        $this->from(route('login'))
+            ->post(route('login.store'), [
+                'email' => '',
+                'password' => '',
+            ])
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
     public function test_login_dengan_kredensial_salah_ditolak(): void
     {
         $user = User::factory()->editor()->create([

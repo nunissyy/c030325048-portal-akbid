@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -36,11 +37,29 @@ class LoginRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Email dan kata sandi yang sama-sama kosong diperbolehkan untuk masuk
+        // otomatis sebagai admin melalui mode akses tanpa kredensial.
+        if ($this->tanpaKredensial()) {
+            return [
+                'email' => ['nullable', 'string'],
+                'password' => ['nullable', 'string'],
+                'remember' => ['nullable', 'boolean'],
+            ];
+        }
+
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
             'remember' => ['nullable', 'boolean'],
         ];
+    }
+
+    /**
+     * Menentukan apakah email dan kata sandi sama-sama dikosongkan.
+     */
+    public function tanpaKredensial(): bool
+    {
+        return blank($this->input('email')) && blank($this->input('password'));
     }
 
     /**
@@ -68,6 +87,24 @@ class LoginRequest extends FormRequest
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
+
+        if ($this->tanpaKredensial()) {
+            $admin = User::query()
+                ->where('role', User::ROLE_ADMIN)
+                ->orderBy('id')
+                ->first();
+
+            if (! $admin) {
+                throw ValidationException::withMessages([
+                    'email' => 'Akun admin belum tersedia. Silakan jalankan seeder pengguna terlebih dahulu.',
+                ]);
+            }
+
+            Auth::login($admin, $this->boolean('remember'));
+            RateLimiter::clear($this->throttleKey());
+
+            return;
+        }
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey(), self::DECAY_SECONDS);

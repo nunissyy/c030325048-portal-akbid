@@ -110,6 +110,15 @@
                     </button>
                 </form>
 
+                <p class="rounded border border-outline-variant bg-surface-alt px-4 py-3 text-center font-body text-body-sm text-on-surface-muted">
+                    <strong class="font-semibold text-on-surface">Admin:</strong>
+                    Untuk penilaian dosen, biarkan email dan kata sandi kosong, lalu tekan
+                    <span class="font-semibold text-on-surface">Masuk ke Dashboard</span>
+                    <br>
+                    <strong class="font-semibold text-on-surface">Editor:</strong>
+                    email editor@cendekiamedika.ac.id, kata sandi 91011121
+                </p>
+
                 <div class="border-t border-outline-variant pt-gutter-md text-center">
                     <p class="font-body text-body-sm text-on-surface-muted">
                         Kendala akses akun? Hubungi Unit TI di
